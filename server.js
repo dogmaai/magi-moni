@@ -162,7 +162,6 @@ app.post('/monitor/plm-lifecycle', async (req, res) => {
       checks: result.checks,
       drift: result.drift,
       docScans: result.docScans,
-      ollamaVersion: result.ollamaVersion,
     });
   } catch (err) {
     console.error('[MONI] PLM lifecycle error:', err.message);

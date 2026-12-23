@@ -138,20 +138,24 @@ Discord interactions (`POST /webhook/discord`) は 2 種類の入力を受け付
 ## 🔁 PLM lifecycle watch (`POST /monitor/plm-lifecycle`)
 
 OIDC で保護された内部エンドポイント（Cloud Scheduler から日次呼び出し想定）。
-アクティブ PLM 6 プロバイダについて、(a) provider models API に設定モデルが
+アクティブ PLM 5 ユニット（PROMETHEUS/openai `gpt-5.6-luna`、MELCHIOR-1/google
+`gemini-3.8-flash`、CASPER/deepseek `deepseek-flash`、QWEN/qwen `qwen4-max`、
+TYPHON/kimi `kimi-k2.6`）について、(a) provider models API に設定モデルが
 存在するか（ページング対応）、(b) `thoughts.model_version` の 7 日ドリフト、
-(c) provider ドキュメント上の廃止・破壊的変更・リリース告知（Gemini 抽出）、
-(d) TIALA Ollama サーバの最新リリース比較を行い、finding がある場合のみ
-Discord に通知する。JSON レスポンスは findings / checks / drift / docScans /
-ollamaVersion の完全レポートを返す。
+(c) provider ドキュメント上の廃止・破壊的変更・リリース告知（Gemini 抽出）を
+確認し、finding がある場合のみ Discord に通知する。JSON レスポンスは
+findings / checks / drift / docScans の完全レポートを返す。
+BOREAS（ollama、TIALA）は 2026-12-08 に退役したため、Ollama のモデル・
+サーバ版チェックは削除した（magi-knowledge `system/plm-units/boreas.md`）。
 
 Scheduler 例: `gcloud scheduler jobs create http plm-lifecycle --schedule "0 3 * * *"
 --http-method POST --uri <SERVICE_URL>/monitor/plm-lifecycle
 --oidc-service-account-email <SA> --oidc-token-audience <SERVICE_URL>`
 
 追加 env（deploy.yml `--update-secrets` 済み）: `OPENAI_API_KEY` `DEEPSEEK_API_KEY`
-`QWEN_API_KEY` `KIMI_API_KEY`（models API 認証）、`OLLAMA_BASE_URL` /
-`OLLAMA_AUTH_TOKEN`（BOREAS 読み取り専用チェック。未バインド時は skipped）。
+`QWEN_API_KEY` `KIMI_API_KEY`（models API 認証）。`OLLAMA_BASE_URL` /
+`OLLAMA_AUTH_TOKEN` は使わなくなったので、deploy.yml の `--remove-secrets` で
+サービスから外す。
 仕様: magi-knowledge `system/services/plm-lifecycle-watch.md`（draft）。
 
 ## 📈 SLA 目標

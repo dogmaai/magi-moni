@@ -36,6 +36,10 @@ jobs:
         # 必要な secret を追加できる。--set-secrets は全リセットなので使わない。
         # DISCORD_WEBHOOK_URL: 日次・週次レポートの唯一の通知先 (lib/discord.js)。
         # 手動設定に頼らず毎回のデプロイでバインドする (Jun 2026-11-12)。
+        # OLLAMA_BASE_URL / OLLAMA_AUTH_TOKEN: BOREAS（ollama）退役（2026-12-08）で
+        # PLM lifecycle watch の Ollama チェックを削除したため、--remove-secrets で
+        # サービスから外す（magi-knowledge system/services/plm-lifecycle-watch.md）。
+        # magi-ollama トンネルと secret 本体の削除はこのデプロイの後（Jun）。
         # --max-instances=1: 承認待ちはプロセス内保持のため、ボタン押下が別
         # インスタンスに届かないよう 1 台に固定する (Jun 2026-11-09)。
         run: |
@@ -48,4 +52,5 @@ jobs:
             --max-instances=1 \
             --allow-unauthenticated \
             --update-env-vars="GOOGLE_CLOUD_PROJECT=${{ env.PROJECT_ID }}" \
-            --update-secrets="GEMINI_API_KEY=GEMINI_API_KEY:latest,DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest,OPENAI_API_KEY=OPENAI_API_KEY:latest,DEEPSEEK_API_KEY=DEEPSEEK_API_KEY:latest,QWEN_API_KEY=QWEN_API_KEY:latest,KIMI_API_KEY=KIMI_API_KEY:latest,OLLAMA_BASE_URL=OLLAMA_BASE_URL:latest,OLLAMA_AUTH_TOKEN=OLLAMA_AUTH_TOKEN:latest"
+            --update-secrets="GEMINI_API_KEY=GEMINI_API_KEY:latest,DISCORD_WEBHOOK_URL=DISCORD_WEBHOOK_URL:latest,OPENAI_API_KEY=OPENAI_API_KEY:latest,DEEPSEEK_API_KEY=DEEPSEEK_API_KEY:latest,QWEN_API_KEY=QWEN_API_KEY:latest,KIMI_API_KEY=KIMI_API_KEY:latest" \
+            --remove-secrets="OLLAMA_BASE_URL,OLLAMA_AUTH_TOKEN"
